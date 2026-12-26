@@ -41,4 +41,6 @@ ResNet50 unggul sekitar 9,5 poin, kemungkinan karena fitur yang sudah dipelajari
 ![Tampilan web](images/demo.png)
 
 ## Demo Langsung
-(menyusul setelah deployment)
+[Buka LandScope AI](https://landscope-uappm120.streamlit.app)
+
+Demo online memakai Streamlit (`streamlit_app.py`). Versi Flask (`app.py`) dijalankan secara lokal.
