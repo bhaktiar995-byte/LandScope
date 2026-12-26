@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LandScope AI</title>
+<style>
+:root{--bg:#eef3f1;--ink:#14302b;--pine:#1f5c4a;--glacier:#bfdde3;--sun:#e7b43c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Trebuchet MS",Verdana,sans-serif}
+header{background:var(--glacier);padding:48px 20px 90px;clip-path:polygon(0 0,100% 0,100% 62%,78% 88%,60% 70%,38% 100%,18% 76%,0 92%)}
+header div,main{max-width:760px;margin:auto}
+h1{font:700 2.6rem/1.1 Georgia,serif;margin:0 0 8px}
+main{padding:20px}
+form{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border:2px dashed var(--pine);padding:20px}
+input{max-width:100%}
+button{background:var(--pine);color:#fff;border:0;padding:11px 22px;font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun)}
+img{max-width:100%;margin-top:24px;display:block}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.row{margin:8px 0}.bar{height:8px;background:var(--glacier)}.bar i{display:block;height:100%;background:var(--pine)}
+.row:first-of-type{font-weight:700}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--glacier)}
+.error{border-left:4px solid var(--sun);padding-left:12px}
+</style>
+</head>
+<body>
+<header><div><h1>LandScope AI</h1>
+<p>Unggah foto pemandangan untuk mengenali apakah itu bangunan, hutan, gletser, gunung, laut, atau jalan.</p></div></header>
+<main>
+<form method="post" enctype="multipart/form-data">
+  <label for="image">Foto (JPG atau PNG, maks. 5 MB)</label>
+  <input id="image" type="file" name="image" accept="image/jpeg,image/png" required>
+  <button>Kenali foto</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if preview %}<img src="data:image/jpeg;base64,{{ preview }}" alt="Foto yang diunggah">{% endif %}
+<div class="models">
+{% for name, rows in results.items() %}
+  <section><h2>{{ name }}</h2>
+  {% for label, p in rows %}
+    <div class="row">{{ label }} {{ "%.1f"|format(p) }}%<div class="bar"><i style="width:{{ p }}%"></i></div></div>
+  {% endfor %}
+  </section>
+{% endfor %}
+</div>
+{% if metrics %}
+<h2>Kinerja model pada data uji</h2>
+<table><tr><th>Model</th><th>Akurasi</th><th>F1 (macro)</th></tr>
+{% for name, m in metrics.items() %}<tr><td>{{ name }}</td><td>{{ "%.3f"|format(m.accuracy) }}</td><td>{{ "%.3f"|format(m.f1) }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+</main>
+</body>
+</html>
